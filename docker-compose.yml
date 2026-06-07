@@ -1,0 +1,37 @@
+services:
+  sandbox:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: agent-sandbox:latest
+    hostname: sandbox
+    stdin_open: true
+    tty: true
+    volumes:
+      # Mount your project workspace (adjust the path as needed)
+      - ./workspace:/workspace
+      # Persist shell history
+      - shell_history:/commandhistory
+      # Persist user config (gh auth, git config, etc.)
+      - user_config:/home/dev/.config
+    environment:
+      - TZ=${TZ:-UTC}
+      # Pass through host git config and credentials
+      - GIT_CONFIG_COUNT
+      - GIT_CONFIG_KEY_0
+      - GIT_CONFIG_VALUE_0
+    # Uncomment to forward API keys from host environment:
+    # env_file:
+    #   - .env
+    # Network: use host mode for direct host access, or bridge for isolation
+    network_mode: bridge
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: "8g"
+
+volumes:
+  shell_history:
+  user_config:

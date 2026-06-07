@@ -1,0 +1,39 @@
+# ── Path ─────────────────────────────────────────────────────────────────────
+export PATH="$HOME/.local/bin:$HOME/go/bin:/usr/local/go/bin:$PATH"
+
+# ── fzf ──────────────────────────────────────────────────────────────────────
+[ -f /usr/share/doc/fzf/examples/key-bindings.zsh ] && source /usr/share/doc/fzf/examples/key-bindings.zsh
+[ -f /usr/share/doc/fzf/examples/completion.zsh ] && source /usr/share/doc/fzf/examples/completion.zsh
+
+# ── Aliases ──────────────────────────────────────────────────────────────────
+alias ll='ls -alhF --color=auto'
+alias la='ls -A --color=auto'
+alias l='ls -CF --color=auto'
+alias grep='grep --color=auto'
+alias ..='cd ..'
+alias ...='cd ../..'
+
+# bat / fd / rg conveniences
+alias cat='bat --paging=never'
+alias fd='fdfind'
+
+# git shortcuts
+alias gs='git status'
+alias gd='git diff'
+alias gl='git log --oneline --graph --all'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+
+# ── Shell behavior ───────────────────────────────────────────────────────────
+setopt AUTO_CD
+setopt INTERACTIVE_COMMENTS
+
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY
+
+# ── Prompt ───────────────────────────────────────────────────────────────────
+autoload -Uz colors && colors
+PROMPT='%F{cyan}%n@%m%f:%F{blue}%~%f$ '
